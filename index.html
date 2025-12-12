@@ -1,0 +1,617 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dicolabuilders Restoration Expert | General Contractor in Frederick, MD</title>
+    <meta name="description" content="Licensed & insured general contractor in Frederick, MD. Expert in kitchen & bathroom remodeling, roofing, siding, windows, and full property restoration. Serving Frederick, Hagerstown, Gaithersburg & Germantown." />
+    <style>
+        /* =============== BASE =============== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #1e3a5f;        /* Deep navy */
+            --secondary: #c45b2e;      /* Terracotta */
+            --accent: #d4af37;         /* Gold */
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --gray: #6c757d;
+            --success: #28a745;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.65;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* =============== HEADER =============== */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            font-size: 28px;
+            color: var(--primary);
+        }
+
+        .logo h1 {
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            text-align: right;
+            min-width: 220px;
+        }
+
+        .phone {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 4px;
+        }
+
+        .address {
+            font-size: 0.95rem;
+            color: var(--gray);
+        }
+
+        /* =============== HERO =============== */
+        .hero {
+            background: linear-gradient(rgba(30, 58, 95, 0.9), rgba(30, 58, 95, 0.95)),
+                url('https://images.unsplash.com/photo-1615932249746-b5d7b68a5717?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80')
+                no-repeat center center/cover;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .hero h2 {
+            font-size: 2.6rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            line-height: 1.7;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--secondary);
+            color: white;
+            padding: 14px 36px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 2px solid var(--secondary);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .cta-button:hover {
+            background: transparent;
+            color: white;
+            transform: translateY(-4px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
+        }
+
+        /* =============== SECTIONS =============== */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--primary);
+            font-size: 2.2rem;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--secondary);
+            margin: 15px auto 0;
+        }
+
+        /* =============== SERVICES =============== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-top: 4px solid var(--primary);
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .service-icon {
+            font-size: 2.8rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            margin-bottom: 15px;
+            color: var(--primary);
+            font-size: 1.35rem;
+        }
+
+        /* =============== ABOUT =============== */
+        .about {
+            background: linear-gradient(to right, #eef4f9, #f0f6f9);
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-text h2 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 2.1rem;
+        }
+
+        .about-text p {
+            margin-bottom: 18px;
+            font-size: 1.05rem;
+            color: var(--dark);
+        }
+
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* =============== SERVICE AREA =============== */
+        .service-area {
+            background: linear-gradient(to right, var(--primary), #2a4a6f);
+            color: white;
+            text-align: center;
+            padding: 70px 0;
+        }
+
+        .service-area h2 {
+            font-size: 2.1rem;
+            margin-bottom: 25px;
+        }
+
+        .cities {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+            margin-top: 25px;
+        }
+
+        .city {
+            background: rgba(255, 255, 255, 0.18);
+            padding: 10px 22px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1.05rem;
+            backdrop-filter: blur(4px);
+        }
+
+        /* =============== CTA =============== */
+        .cta-section {
+            background: linear-gradient(rgba(30, 58, 95, 0.92), rgba(30, 58, 95, 0.95)),
+                url('https://images.unsplash.com/photo-1581578731548-c64695713075?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80')
+                no-repeat center center/cover;
+            color: white;
+            text-align: center;
+            padding: 90px 0;
+        }
+
+        .cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .cta-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            line-height: 1.7;
+        }
+
+        /* =============== FOOTER =============== */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 35px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            color: var(--secondary);
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.25s;
+            font-size: 0.98rem;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--secondary);
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .contact-icon {
+            color: var(--secondary);
+            font-size: 1.25rem;
+            margin-top: 4px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.95rem;
+            color: #aaa;
+        }
+
+        /* =============== RESPONSIVE =============== */
+        @media (max-width: 992px) {
+            .about-content {
+                flex-direction: column;
+            }
+            .hero h2 {
+                font-size: 2.1rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            .contact-info {
+                text-align: center;
+                align-items: center;
+            }
+            .hero {
+                padding: 70px 0;
+            }
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            .hero p {
+                font-size: 1.05rem;
+            }
+            .section-title {
+                font-size: 1.9rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .cta-button {
+                padding: 12px 28px;
+                font-size: 1.05rem;
+            }
+            .hero h2 {
+                font-size: 1.6rem;
+            }
+            .section {
+                padding: 60px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <div class="logo-icon">🔨</div>
+                <h1>Dicolabuilders Restoration Expert</h1>
+            </div>
+            <div class="contact-info">
+                <div class="phone">(240) 344-3044</div>
+                <div class="address">112 Alessandra Cort Apt 140, Frederick, MD 21701</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h2>Licensed General Contractor in Frederick, MD</h2>
+            <p>Trusted home remodeling, property restoration, and full-service contracting for Frederick, Hagerstown, Gaithersburg, Germantown, and all of Maryland. Quality craftsmanship. Free estimates.</p>
+            <a href="tel:2403443044" class="cta-button">Call for Free Estimate</a>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section services">
+        <div class="container">
+            <h2 class="section-title">Our Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🏠</div>
+                    <h3>General Contracting</h3>
+                    <p>Full-service general contracting for residential and commercial projects of any size.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🍳</div>
+                    <h3>Kitchen Remodeling</h3>
+                    <p>Custom kitchen renovations that blend functionality, style, and modern efficiency.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🛁</div>
+                    <h3>Bathroom Remodeling</h3>
+                    <p>Transform your bathroom into a spa-like retreat with expert design and installation.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🪟</div>
+                    <h3>Window Installation</h3>
+                    <p>Energy-efficient window replacement and installation to enhance comfort and curb appeal.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🧱</div>
+                    <h3>Siding Installation</h3>
+                    <p>Durable, beautiful siding solutions that protect and elevate your home’s exterior.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🌧️</div>
+                    <h3>Roofing Services</h3>
+                    <p>Roof repair and replacement with premium materials and storm damage restoration.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Why Choose Dicolabuilders?</h2>
+                    <p>As a licensed and insured <strong>general contractor in Frederick, MD</strong>, <strong>Dicolabuilders Restoration Expert</strong> brings decades of experience to every project. We specialize in <strong>home remodeling in Frederick, MD</strong>, including kitchen and bathroom renovations, roofing, siding, window installation, and full-property restoration.</p>
+                    <p>Whether you need a <strong>trusted home remodeling company in Frederick</strong> for a simple upgrade or a <strong>top-rated property restoration expert in Frederick, MD</strong> after storm damage, we deliver quality craftsmanship, transparent communication, and lasting results.</p>
+                    <p>We proudly serve homeowners across <strong>Frederick, Hagerstown, Gaithersburg, Germantown, and surrounding Maryland areas</strong> with integrity, skill, and a commitment to exceeding expectations on every job—big or small.</p>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Home remodeling by Dicolabuilders Restoration Expert in Frederick MD">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Area -->
+    <section class="service-area">
+        <div class="container">
+            <h2>Serving Maryland Communities</h2>
+            <p>We provide expert remodeling and restoration services throughout the region:</p>
+            <div class="cities">
+                <div class="city">Frederick</div>
+                <div class="city">Hagerstown</div>
+                <div class="city">Gaithersburg</div>
+                <div class="city">Germantown</div>
+                <div class="city">Rockville</div>
+                <div class="city">Bethesda</div>
+                <div class="city">Urbana</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container cta-content">
+            <h2>Ready for Your Renovation?</h2>
+            <p>Get a <strong>free estimate</strong> from Frederick’s trusted, licensed, and insured remodeling experts. We’re committed to quality, honesty, and customer satisfaction on every project.</p>
+            <a href="tel:2403443044" class="cta-button">Call (240) 344-3044</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Dicolabuilders Restoration Expert</h3>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <span class="contact-icon">📍</span>
+                            <span>112 Alessandra Cort Apt 140<br>Frederick, MD 21701</span>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-icon">📞</span>
+                            <span>(240) 344-3044</span>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-icon">✉️</span>
+                            <span>info@dicolabuilders.com</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="#">General Contracting</a></li>
+                        <li><a href="#">Kitchen Remodeling</a></li>
+                        <li><a href="#">Bathroom Remodeling</a></li>
+                        <li><a href="#">Roofing Services</a></li>
+                        <li><a href="#">Siding Installation</a></li>
+                        <li><a href="#">Window Replacement</a></li>
+                        <li><a href="#">Property Restoration</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Find Us Online</h3>
+                    <ul>
+                        <li><a href="https://www.brownbook.net/business/54435962/dicolabuilders-restoration-expert" target="_blank">Brownbook</a></li>
+                        <li><a href="https://www.provenexpert.com/dicolabuilders-restoration-expert/?mode=preview" target="_blank">ProvenExpert</a></li>
+                        <li><a href="https://www.callupcontact.com/b/businessprofile/Dicolabuilders_Restoration_Expert/9853831" target="_blank">CallUp Contact</a></li>
+                        <li><a href="https://www.find-us-here.com/businesses/Dicolabuilders-Restoration-Expert-Frederick-Maryland-USA/34397453/" target="_blank">Find-Us-Here</a></li>
+                        <li><a href="https://www.a-zbusinessfinder.com/business-directory/Dicolabuilders-Restoration-Expert-Frederick-Maryland-USA/34397453/" target="_blank">A-Z Business Finder</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>More Listings</h3>
+                    <ul>
+                        <li><a href="https://www.industryhuddle.com/dicolabuilders-restoration-expert" target="_blank">Industry Huddle</a></li>
+                        <li><a href="https://www.globalbusinesslisting.org/dicolabuilders-restoration-expert" target="_blank">Global Business Listing</a></li>
+                        <li><a href="https://secure.linkcentre.com/status/1594710/" target="_blank">LinkCentre</a></li>
+                        <li><a href="https://www.malaysialistings.com/listings/dicolabuilders-restoration-expert" target="_blank">Malaysia Listings</a></li>
+                        <li><a href="https://www.blinx.biz/admin/pages/edit/475865" target="_blank">Blinx</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2025 Dicolabuilders Restoration Expert. All rights reserved.<br>
+                <em>Licensed & Insured General Contractor in Frederick, MD</em>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Animate service cards on scroll
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.service-card').forEach(card => {
+                card.style.opacity = 0;
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(card);
+            });
+
+            // Track phone clicks
+            document.querySelectorAll('a[href^="tel"]').forEach(link => {
+                link.addEventListener('click', () => {
+                    console.log('Phone call initiated to Dicolabuilders Restoration Expert');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
